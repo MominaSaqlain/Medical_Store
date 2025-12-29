@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container-fluid px-4">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-2" style="color: #2E7D32; font-weight: 700;">
+                <i class="fas fa-user-edit me-2"></i>Edit User: {{ user.username }}
+            </h1>
+            <p class="text-muted">Update user information and permissions</p>
+        </div>
+        <a href="{% url 'manage_users' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Users
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-10 mx-auto">
+            <!-- Edit User Card -->
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center" 
+                     style="background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%); border-bottom: 2px solid #2E7D32;">
+                    <h6 class="m-0 font-weight-bold" style="color: #2E7D32;">
+                        <i class="fas fa-user-cog me-2"></i>User Details
+                    </h6>
+                    <div class="badge bg-white text-dark px-3 py-2">
+                        <i class="fas fa-id-card me-1"></i> User ID: #{{ user.id }}
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <!-- User Information Section -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-user me-2"></i>Username
+                                </label>
+                                {{ form.username|as_crispy_field }}
+                                <div class="form-text text-muted">
+                                    Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                </label>
+                                {{ form.email|as_crispy_field }}
+                            </div>
+                        </div>
+                        
+                        <!-- Password Section -->
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-key me-2"></i>New Password (Optional)
+                                </label>
+                                <input type="password" name="password1" class="form-control" 
+                                       placeholder="Leave blank to keep current password">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-key me-2"></i>Confirm Password
+                                </label>
+                                <input type="password" name="password2" class="form-control" 
+                                       placeholder="Confirm new password">
+                            </div>
+                        </div>
+                        
+                        <!-- Permissions Section -->
+                        <div class="card mb-4" style="border: 1px solid #C8E6C9;">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0 fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-shield-alt me-2"></i>Permissions & Role
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <!-- Superuser Status -->
+                                <div class="form-check form-switch mb-3">
+                                    {{ form.is_superuser }}
+                                    <label class="form-check-label fw-bold" for="{{ form.is_superuser.id_for_label }}" 
+                                           style="color: #2E7D32;">
+                                        <i class="fas fa-crown me-2"></i>Superuser Status
+                                    </label>
+                                    <div class="form-text text-muted">
+                                        Designates that this user has all permissions without explicitly assigning them.
+                                    </div>
+                                </div>
+                                
+                                <!-- Staff Status -->
+                                <div class="form-check form-switch mb-3">
+                                    {{ form.is_staff }}
+                                    <label class="form-check-label fw-bold" for="{{ form.is_staff.id_for_label }}"
+                                           style="color: #2E7D32;">
+                                        <i class="fas fa-user-tie me-2"></i>Staff Status
+                                    </label>
+                                    <div class="form-text text-muted">
+                                        Designates whether the user can log into this admin site.
+                                    </div>
+                                </div>
+                                
+                                <!-- Active Status -->
+                                <div class="form-check form-switch">
+                                    {{ form.is_active }}
+                                    <label class="form-check-label fw-bold" for="{{ form.is_active.id_for_label }}"
+                                           style="color: #2E7D32;">
+                                        <i class="fas fa-toggle-on me-2"></i>Active Status
+                                    </label>
+                                    <div class="form-text text-muted">
+                                        Designates whether this user should be treated as active.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- User Summary -->
+                        <div class="card mb-4" style="border: 1px solid #C8E6C9;">
+                            <div class="card-header bg-white">
+                                <h6 class="mb-0 fw-bold" style="color: #2E7D32;">
+                                    <i class="fas fa-info-circle me-2"></i>User Summary
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 text-center">
+                                        <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" 
+                                             style="width: 60px; height: 60px;">
+                                            <i class="fas fa-user fa-2x text-white"></i>
+                                        </div>
+                                        <h6>{{ user.username }}</h6>
+                                        <small class="text-muted">Username</small>
+                                    </div>
+                                    
+                                    <div class="col-md-4 text-center">
+                                        <div class="rounded-circle bg-success d-inline-flex align-items-center justify-content-center mb-2" 
+                                             style="width: 60px; height: 60px;">
+                                            <i class="fas fa-calendar-alt fa-2x text-white"></i>
+                                        </div>
+                                        <h6>{{ user.date_joined|date:"M d, Y" }}</h6>
+                                        <small class="text-muted">Joined Date</small>
+                                    </div>
+                                    
+                                    <div class="col-md-4 text-center">
+                                        <div class="rounded-circle bg-info d-inline-flex align-items-center justify-content-center mb-2" 
+                                             style="width: 60px; height: 60px;">
+                                            <i class="fas fa-clock fa-2x text-white"></i>
+                                        </div>
+                                        <h6>{{ user.last_login|date:"M d, Y"|default:"Never" }}</h6>
+                                        <small class="text-muted">Last Login</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-end gap-3 pt-3 border-top">
+                            <a href="{% url 'manage_users' %}" class="btn btn-outline-secondary px-4">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success px-4">
+                                <i class="fas fa-check me-2"></i>Update User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- User Status Summary -->
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card border-left-primary shadow h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3">
+                                    <i class="fas fa-user fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="text-primary fw-bold">Current Role</div>
+                                    <div class="h5 mb-0">
+                                        {% if user.is_superuser %}
+                                            <span class="badge bg-danger">Administrator</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Staff Member</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card border-left-success shadow h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-success bg-opacity-10 p-3 me-3">
+                                    <i class="fas fa-toggle-on fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <div class="text-success fw-bold">Account Status</div>
+                                    <div class="h5 mb-0">
+                                        {% if user.is_active %}
+                                            <span class="badge bg-success">Active</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Inactive</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-3">
+                    <div class="card border-left-info shadow h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle bg-info bg-opacity-10 p-3 me-3">
+                                    <i class="fas fa-calendar-check fa-2x text-info"></i>
+                                </div>
+                                <div>
+                                    <div class="text-info fw-bold">Member Since</div>
+                                    <div class="h5 mb-0">{{ user.date_joined|date:"M Y" }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 12px;
+        border: 1px solid #E0E0E0;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 8px;
+        padding: 10px 15px;
+        border: 1px solid #C8E6C9;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #2E7D32;
+        box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+    }
+    
+    .form-check-input:checked {
+        background-color: #2E7D32;
+        border-color: #2E7D32;
+    }
+    
+    .form-check-input:focus {
+        border-color: #2E7D32;
+        box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+    }
+    
+    .btn {
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+        border: none;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+</style>
+{% endblock %}

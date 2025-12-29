@@ -1,0 +1,384 @@
+/* MEDICAL DASHBOARD STYLES - Professional & Clean */
+
+/* Page Header Section */
+.page-header-medical {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #2E7D32;
+    border-bottom: 2px solid #E8F5E9;
+}
+
+.page-title-medical {
+    color: #2E7D32;
+    font-weight: 700;
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.page-subtitle-medical {
+    color: #546E7A;
+    font-size: 15px;
+    max-width: 600px;
+}
+
+/* Medical Action Button */
+.btn-medical {
+    background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+}
+
+.btn-medical:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(46, 125, 50, 0.3);
+    color: white;
+}
+
+/* Medical Stats Cards */
+.medical-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card-medical {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    border: 1px solid #E0E0E0;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card-medical:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.stat-card-medical::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2E7D32, #4CAF50);
+}
+
+.stat-icon-medical {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 24px;
+}
+
+.stat-number-medical {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2E7D32;
+    margin-bottom: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.stat-label-medical {
+    color: #546E7A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Medical Content Card */
+.medical-content-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border: 1px solid #E0E0E0;
+}
+
+.card-header-medical {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #F5F5F5;
+}
+
+.card-title-medical {
+    font-size: 20px;
+    font-weight: 600;
+    color: #263238;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Medical Table - PROFESSIONAL DESIGN */
+.medical-table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #E0E0E0;
+    background: white;
+}
+
+.medical-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.medical-table thead {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+}
+
+.medical-table th {
+    padding: 18px 20px;
+    text-align: left;
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #A5D6A7;
+}
+
+.medical-table th:first-child {
+    border-top-left-radius: 10px;
+}
+
+.medical-table th:last-child {
+    border-top-right-radius: 10px;
+}
+
+.medical-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #F5F5F5;
+    color: #455A64;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.medical-table tbody tr {
+    transition: all 0.2s;
+}
+
+.medical-table tbody tr:hover {
+    background: #F9FDF9;
+}
+
+/* User Info in Table */
+.user-cell-medical {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar-medical {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0288D1 0%, #03A9F4 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.user-info-medical {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name-medical {
+    font-weight: 600;
+    color: #263238;
+}
+
+.user-email-medical {
+    font-size: 12px;
+    color: #78909C;
+    margin-top: 2px;
+}
+
+/* Medical Status Badges */
+.status-badge-medical {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 100px;
+    justify-content: center;
+}
+
+.badge-doctor {
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    color: #1565C0;
+    border: 1px solid #90CAF9;
+}
+
+.badge-staff {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    color: #2E7D32;
+    border: 1px solid #A5D6A7;
+}
+
+.badge-admin {
+    background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+    color: #7B1FA2;
+    border: 1px solid #CE93D8;
+}
+
+/* Medical Action Buttons */
+.action-buttons-medical {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-action-medical {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-edit-medical {
+    background: #E3F2FD;
+    color: #0288D1;
+    border: 1px solid #BBDEFB;
+}
+
+.btn-edit-medical:hover {
+    background: #0288D1;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-delete-medical {
+    background: #FFEBEE;
+    color: #D32F2F;
+    border: 1px solid #FFCDD2;
+}
+
+.btn-delete-medical:hover {
+    background: #D32F2F;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Search & Filter */
+.filter-section-medical {
+    background: #F9FDF9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #E8F5E9;
+}
+
+.search-box-medical {
+    position: relative;
+    max-width: 400px;
+}
+
+.search-box-medical input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 1px solid #C8E6C9;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.search-box-medical input:focus {
+    outline: none;
+    border-color: #2E7D32;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.1);
+}
+
+.search-box-medical i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #2E7D32;
+}
+
+/* Empty State */
+.empty-state-medical {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.empty-icon-medical {
+    font-size: 60px;
+    color: #C8E6C9;
+    margin-bottom: 20px;
+}
+
+.empty-state-medical h3 {
+    color: #546E7A;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .medical-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-header-medical {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .action-buttons-medical {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn-action-medical {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .medical-table th,
+    .medical-table td {
+        padding: 12px 15px;
+    }
+}

@@ -1,0 +1,64 @@
+/* Medical Dashboard Custom Styles */
+
+:root {
+    --medical-green: #2E7D32;
+    --medical-light-green: #E8F5E9;
+    --medical-blue: #0288D1;
+    --medical-light-blue: #E3F2FD;
+    --medical-red: #D32F2F;
+    --medical-light-red: #FFEBEE;
+}
+
+/* Table Styles */
+.medical-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.medical-table thead {
+    background: linear-gradient(135deg, var(--medical-green) 0%, #4CAF50 100%);
+}
+
+.medical-table th {
+    color: white;
+    font-weight: 600;
+    padding: 15px;
+    text-align: left;
+}
+
+.medical-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.medical-table tbody tr:hover {
+    background-color: var(--medical-light-green);
+    transition: background-color 0.2s;
+}
+
+/* Card Styles */
+.medical-card {
+    border-radius: 12px;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    background: white;
+}
+
+.medical-card-header {
+    background: var(--medical-light-green);
+    border-bottom: 2px solid var(--medical-green);
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Badge Styles */
+.badge-medical-admin {
+    background: linear-gradient(135deg, #D32F2F 0%, #F44336 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.badge

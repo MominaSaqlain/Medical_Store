@@ -1,0 +1,613 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Pharmacy</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --light-green: #E8F5E9;
+            --accent-blue: #0288D1;
+            --card-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F8FDF8;
+            color: #333;
+        }
+        
+        /* Navigation Bar */
+        .medical-navbar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--primary-green);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .medical-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #4CAF50 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text h3 {
+            color: var(--primary-green);
+            font-weight: 700;
+            margin: 0;
+            font-size: 22px;
+        }
+        
+        .logo-text p {
+            color: #666;
+            font-size: 12px;
+            margin: 2px 0 0 0;
+        }
+        
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: var(--light-green);
+            color: var(--primary-green);
+        }
+        
+        /* User Profile */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+        
+        .user-profile:hover {
+            background: var(--light-green);
+            transform: scale(1.05);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #03A9F4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .user-info {
+            text-align: right;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .user-role {
+            font-size: 12px;
+            color: var(--primary-green);
+            background: var(--light-green);
+            padding: 2px 8px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        /* Profile Card Styles */
+        .profile-card-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1100;
+            animation: fadeInDown 0.3s ease;
+            display: none;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .profile-card {
+            background: white;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #03A9F4 100%);
+            padding: 25px 20px;
+            color: white;
+            text-align: center;
+        }
+        
+        .avatar-circle-large {
+            width: 70px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .profile-main-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+        }
+        
+        .profile-email {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .profile-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        .profile-badge i {
+            margin-right: 5px;
+        }
+        
+        .profile-details {
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .detail-label i {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .profile-actions {
+            padding: 15px 20px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .profile-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .profile-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .edit-btn {
+            background: var(--accent-blue);
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #0277BD;
+        }
+        
+        .logout-btn {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        
+        .logout-btn:hover {
+            background: #e9ecef;
+        }
+        
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 20px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        .medical-footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            background: white;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block !important;
+            }
+            
+            .profile-card-container {
+                right: 10px;
+                left: 10px;
+                width: calc(100% - 20px);
+            }
+            
+            .profile-card {
+                width: 100%;
+            }
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="medical-navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="medical-logo">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="logo-text">
+                    <h3>MediCare Pharmacy</h3>
+                    <p>Quality Healthcare Management</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{% url 'store_overview' %}" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{% url 'medicine_list' %}" class="nav-link"><i class="fas fa-pills"></i> Medicines</a></li>
+                <li><a href="{% url 'sales-analysis' %}" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="{% url 'manage_users' %}" class="nav-link active"><i class="fas fa-users-cog"></i> Users</a></li>
+                <li><a href="{% url 'create_bill' %}" class="nav-link"><i class="fas fa-file-invoice"></i> Billing</a></li>
+            </ul>
+            
+            <!-- User Profile Section (Clickable) -->
+            <div class="user-profile" id="userProfileSection">
+                <div class="user-avatar">
+                    {% if request.user.is_authenticated %}
+                        {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                    {% else %}
+                        <i class="fas fa-user-md"></i>
+                    {% endif %}
+                </div>
+                <div class="user-info">
+                    <div class="user-name">
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.first_name }} {{ request.user.last_name }}
+                        {% else %}
+                            Guest
+                        {% endif %}
+                    </div>
+                    <div class="user-role">
+                        {% if request.user.is_authenticated %}
+                            {% if request.user.is_superuser %}Administrator{% else %}Pharmacist{% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-danger ms-2">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Card (Hidden by default) -->
+    <div id="profileCard" class="profile-card-container">
+        <div class="profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="avatar-circle-large">
+                    {% if request.user.is_authenticated %}
+                        {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                    {% else %}
+                        <i class="fas fa-user-md"></i>
+                    {% endif %}
+                </div>
+                
+                <div class="profile-main-info">
+                    <h4>
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.first_name }} {{ request.user.last_name }}
+                        {% else %}
+                            Guest User
+                        {% endif %}
+                    </h4>
+                    <p class="profile-email">
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.email }}
+                        {% else %}
+                            guest@example.com
+                        {% endif %}
+                    </p>
+                    <span class="profile-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        {% if request.user.is_authenticated %}
+                            {% if request.user.is_superuser %}
+                                Administrator
+                            {% elif request.user.is_staff %}
+                                Staff Member
+                            {% else %}
+                                Pharmacist
+                            {% endif %}
+                        {% else %}
+                            Guest
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Profile Details -->
+            <div class="profile-details">
+                <div class="detail-item">
+                    <span class="detail-label">
+                        <i class="fas fa-calendar-alt"></i> Joined
+                    </span>
+                    <span class="detail-value">
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.date_joined|date:"d M Y" }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">
+                        <i class="fas fa-sign-in-alt"></i> Last Login
+                    </span>
+                    <span class="detail-value">
+                        {% if request.user.is_authenticated and request.user.last_login %}
+                            {{ request.user.last_login|date:"d M Y, h:i A" }}
+                        {% else %}
+                            Never
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="detail-item">
+                    <span class="detail-label">
+                        <i class="fas fa-id-card"></i> Username
+                    </span>
+                    <span class="detail-value">
+                        {% if request.user.is_authenticated %}
+                            {{ request.user.username }}
+                        {% else %}
+                            guest
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Profile Actions -->
+            <div class="profile-actions">
+                <button class="profile-btn edit-btn" onclick="window.location.href='#'">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+                <button class="profile-btn logout-btn" onclick="window.location.href='{% url 'logout' %}'">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="medical-footer">
+        <p>&copy; {% now "Y" %} MediCare Pharmacy Management System</p>
+        <p class="mt-2" style="font-size: 13px;">
+            <i class="fas fa-phone text-primary"></i> Emergency: 1122 | 
+            <i class="fas fa-envelope text-primary"></i> support@medicare.com
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Profile Card Functions
+        function toggleProfileCard() {
+            const profileCard = document.getElementById('profileCard');
+            if (profileCard.style.display === 'none' || profileCard.style.display === '') {
+                profileCard.style.display = 'block';
+                profileCard.style.animation = 'fadeInDown 0.3s ease';
+                
+                // Close card when clicking outside
+                setTimeout(() => {
+                    document.addEventListener('click', closeProfileCardOnClickOutside);
+                }, 10);
+            } else {
+                closeProfileCard();
+            }
+        }
+        
+        function closeProfileCard() {
+            document.getElementById('profileCard').style.display = 'none';
+            document.removeEventListener('click', closeProfileCardOnClickOutside);
+        }
+        
+        function closeProfileCardOnClickOutside(event) {
+            const profileCard = document.getElementById('profileCard');
+            const userProfileSection = document.getElementById('userProfileSection');
+            
+            if (!profileCard.contains(event.target) && !userProfileSection.contains(event.target)) {
+                closeProfileCard();
+            }
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            
+            if (window.innerWidth <= 768) {
+                if (navMenu.style.display === 'flex') {
+                    navMenu.style.cssText = `
+                        display: flex;
+                        flex-direction: column;
+                        position: absolute;
+                        top: 70px;
+                        left: 0;
+                        width: 100%;
+                        background: white;
+                        padding: 20px;
+                        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                        z-index: 1000;
+                        gap: 10px;
+                    `;
+                }
+            }
+        });
+        
+        // Active navigation highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Add click event to user profile section
+            const userProfileSection = document.getElementById('userProfileSection');
+            if (userProfileSection) {
+                userProfileSection.style.cursor = 'pointer';
+                userProfileSection.onclick = toggleProfileCard;
+            }
+        });
+    </script>
+</body>
+</html>
